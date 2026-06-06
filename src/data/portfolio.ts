@@ -1,0 +1,139 @@
+export const personalInfo = {
+  name: "Muhammad Talha Tahir",
+  role: "React Native Developer",
+  subRole: "Fintech · AI · Cross-Platform Mobile",
+  bio: "I build mobile apps that real users love — live on App Store & Google Play. With over 4 years of experience specializing in React Native, I focus on creating high-performance, scalable, and user-centric mobile applications.",
+  email: "talhatahir1455@gmail.com",
+  github: "https://github.com",
+  linkedin: "https://linkedin.com",
+};
+
+export const stats = [
+  { label: "Years Experience", value: 4, suffix: "+" },
+  { label: "Live Apps", value: 5, suffix: "+" },
+  { label: "App Users", value: 10, suffix: "K+" },
+  { label: "Platforms", value: 2, suffix: " (iOS & Android)" },
+];
+
+export const skills = [
+  {
+    category: "Mobile",
+    items: ["React Native (CLI & Expo)", "iOS", "Android", "Swift"],
+  },
+  {
+    category: "Languages & APIs",
+    items: ["JavaScript", "TypeScript", "GraphQL", "REST APIs"],
+  },
+  {
+    category: "State & Data",
+    items: ["Redux Toolkit", "RTK Query", "Zustand"],
+  },
+  {
+    category: "Backend & Cloud",
+    items: ["Firebase", "Supabase", "Cloud Functions", "Edge Functions", "MongoDB", "PostgreSQL"],
+  },
+  {
+    category: "Payments & Subs",
+    items: ["Stripe", "Xendit", "Superwall"],
+  },
+  {
+    category: "Tools & Workflow",
+    items: ["Git", "GitLab", "GitHub", "Android Studio", "Xcode", "Notifee", "Jira", "Trello", "ClickUp"],
+  },
+];
+
+export const projects = [
+  {
+    id: "kahpay",
+    name: "KahPay",
+    category: "Fintech",
+    description: "A fintech mobile application (similar to digital wallet platforms) designed for the US market, enabling secure and seamless financial transactions.",
+    bullets: [
+      "Developed the application from scratch, building reusable and scalable components with responsive UI design.",
+      "Implemented Stripe payment integration, biometric authentication, QR-based payments, and contact-based user interactions, along with RTK Query for efficient API handling and state management."
+    ],
+    tech: ["React Native", "Stripe", "Biometrics", "QR Payments", "RTK Query"],
+    links: {
+      appStore: "#",
+      playStore: "#",
+    },
+  },
+  {
+    id: "cercles",
+    name: "Cercles",
+    category: "Lifestyle / Travel",
+    description: "A private, members-only home-sharing and lifestyle app enabling trusted communities to connect, share homes, and plan travel experiences.",
+    bullets: [
+      "Worked on core application flows including member listings, communities, and booking features, along with map-based functionalities.",
+      "Implemented deep linking (custom schemes + universal links) with deferred routing and optimized features for improved performance and user experience."
+    ],
+    tech: ["React Native", "Deep Linking", "Universal Links", "Maps", "Deferred Routing"],
+    links: {
+      appStore: "#",
+    },
+  },
+  {
+    id: "palmz",
+    name: "Palmz",
+    category: "Tourism & Service",
+    description: "A location-based tourism and service platform for Gili Island's, enabling users to discover places, order food, and book various activities seamlessly.",
+    bullets: [
+      "Developed an end-to-end ferry/boat booking system including search, cart management, passenger details, and order processing using ViaFerry APIs with GraphQL, with efficient data handling and storage using Firebase Firestore.",
+      "Integrated Xendit payment gateway (QRIS, OVO, bank transfer, and card payments) and implemented Firebase Cloud Functions for notifications, background jobs, email automation, and scheduled (cron) tasks."
+    ],
+    tech: ["React Native", "GraphQL", "Firebase Firestore", "Xendit", "Cloud Functions"],
+    links: {
+      appStore: "#",
+      playStore: "#",
+    },
+  },
+  {
+    id: "one-charge",
+    name: "One Charge",
+    category: "EV Charging",
+    description: "An EV charging platform designed to display real-time charging information and enhance user engagement through interactive mobile and station interfaces.",
+    bullets: [
+      "Revamped the application UI/UX and implemented a v1 -> v2 versioning strategy for safe production rollout.",
+      "Implemented Live Activities on the user-side iOS application (Swift) using WebSocket-based real-time data to display live charging status and progress."
+    ],
+    tech: ["React Native", "Swift", "Live Activities", "WebSockets", "Versioning"],
+    links: {
+      appStore: "#",
+    },
+  },
+  {
+    id: "nonna",
+    name: "Nonna",
+    category: "AI Meal Planner",
+    description: "An AI-powered mobile application that generates personalized recipes based on available ingredients using image recognition and smart recommendations.",
+    bullets: [
+      "Developed the application from scratch using AI-assisted workflows, with a responsive, component-based UI.",
+      "Integrated in-app purchases and subscriptions (Superwall) and implemented RTK Query for API handling and state management."
+    ],
+    tech: ["React Native", "AI", "Image Recognition", "Superwall Subscriptions", "RTK Query"],
+    links: {
+      appStore: "#",
+    },
+  },
+];
+
+export const experience = [
+  {
+    company: "TxLabz",
+    role: "React Native Developer",
+    period: "Feb 2025 – Present",
+    description: "Leading mobile development initiatives, focusing on high-performance React Native applications and cross-platform architecture.",
+  },
+  {
+    company: "The First Sol",
+    role: "Associate React Native Developer",
+    period: "May 2024 – Feb 2025",
+    description: "Developed and maintained several live applications, implementing complex UI/UX and integrating third-party services.",
+  },
+  {
+    company: "Codek Solutions",
+    role: "React Native Developer",
+    period: "Nov 2023 – Apr 2024",
+    description: "Focused on building robust mobile solutions and optimizing app performance for iOS and Android platforms.",
+  },
+];
