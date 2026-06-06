@@ -1,7 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Send } from "lucide-react";
+import { Mail, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { useState } from "react";
+import { personalInfo } from "@/data/portfolio";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -18,9 +20,68 @@ function LinkedInIcon({ className }: { className?: string }) {
     </svg>
   );
 }
-import { personalInfo } from "@/data/portfolio";
+
+type Status = "idle" | "submitting" | "success" | "error";
 
 export default function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+
+  const openMailtoFallback = () => {
+    const subject = `Portfolio inquiry from ${form.name || "a visitor"}`;
+    const body = `${form.message}\n\n---\nFrom: ${form.name}\nReply to: ${form.email}`;
+    window.location.href = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (!web3formsKey) {
+      openMailtoFallback();
+      return;
+    }
+
+    setStatus("submitting");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          subject: `Portfolio inquiry from ${form.name}`,
+          from_name: "Muhammad Talha Tahir Portfolio",
+          botcheck: "",
+        }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        setStatus("success");
+        setForm({ name: "", email: "", message: "" });
+      } else {
+        setStatus("error");
+        setErrorMsg(data.message ?? "Something went wrong. Please email me directly.");
+      }
+    } catch {
+      setStatus("error");
+      setErrorMsg("Network error. Please email me directly.");
+    }
+  };
+
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
       {/* Background Glow */}
@@ -92,41 +153,111 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="glass-card p-8"
           >
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-              <div>
-                <label className="block text-sm font-medium text-muted mb-2">Name</label>
-                <input
-                  type="text"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/50 transition-colors"
-                  placeholder="Your Name"
-                />
+            {status === "success" ? (
+              <div className="flex flex-col items-center justify-center text-center py-12 min-h-[400px]">
+                <CheckCircle2 className="w-16 h-16 text-green-400 mb-4" />
+                <h4 className="text-2xl font-bold mb-2">Message sent!</h4>
+                <p className="text-muted mb-6">
+                  {"Thanks for reaching out. I'll get back to you within 24 hours."}
+                </p>
+                <button
+                  onClick={() => setStatus("idle")}
+                  className="text-primary text-sm font-medium hover:underline"
+                >
+                  Send another message
+                </button>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-muted mb-2">Email</label>
-                <input
-                  type="email"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/50 transition-colors"
-                  placeholder="your@email.com"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-muted mb-2">Message</label>
-                <textarea
-                  rows={4}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/50 transition-colors resize-none"
-                  placeholder="Tell me about your project..."
-                />
-              </div>
-              <button type="submit" className="btn-primary w-full flex items-center justify-center gap-2">
-                Send Message <Send size={18} />
-              </button>
-            </form>
+            ) : (
+              <form className="space-y-6" onSubmit={handleSubmit}>
+                <div>
+                  <label htmlFor="name" className="block text-sm font-medium text-muted mb-2">
+                    Name
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    disabled={status === "submitting"}
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/50 transition-colors disabled:opacity-50"
+                    placeholder="Your Name"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium text-muted mb-2">
+                    Email
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    disabled={status === "submitting"}
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/50 transition-colors disabled:opacity-50"
+                    placeholder="your@email.com"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="message" className="block text-sm font-medium text-muted mb-2">
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={4}
+                    required
+                    disabled={status === "submitting"}
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary/50 transition-colors resize-none disabled:opacity-50"
+                    placeholder="Tell me about your project..."
+                  />
+                </div>
+
+                {status === "error" && (
+                  <div className="flex items-start gap-3 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm">
+                    <AlertCircle size={18} className="shrink-0 mt-0.5" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {status === "submitting" ? (
+                    <>
+                      <Loader2 size={18} className="animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      Send Message
+                      <Send size={18} />
+                    </>
+                  )}
+                </button>
+
+                {!web3formsKey && (
+                  <p className="text-xs text-muted text-center">
+                    {"This opens your default email client with the message pre-filled."}
+                  </p>
+                )}
+              </form>
+            )}
           </motion.div>
         </div>
       </div>
 
       <footer className="mt-24 py-12 border-t border-white/5 text-center text-muted text-sm">
-        <p>© {new Date().getFullYear()} {personalInfo.name}. Built with Next.js & Framer Motion.</p>
+        <p>
+          © {new Date().getFullYear()} {personalInfo.name}. Built with Next.js & Framer Motion.
+        </p>
       </footer>
     </section>
   );

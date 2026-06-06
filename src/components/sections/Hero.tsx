@@ -100,7 +100,7 @@ export default function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="relative group w-72 h-72 md:w-80 md:h-80">
+            <div className="relative group w-80 h-80 sm:w-[22rem] sm:h-[22rem] md:w-96 md:h-96 lg:w-[28rem] lg:h-[28rem] xl:w-[32rem] xl:h-[32rem]">
               {/* Outer Glowing Background Gradients */}
               <div className="absolute -inset-1.5 bg-gradient-to-r from-primary to-secondary rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200 animate-tilt" />
               
@@ -111,9 +111,10 @@ export default function Hero() {
                   <Image
                     src="/talha.jpg"
                     alt={personalInfo.name}
-                    width={400}
-                    height={400}
+                    width={640}
+                    height={640}
                     priority
+                    sizes="(min-width: 1280px) 32rem, (min-width: 1024px) 28rem, (min-width: 768px) 24rem, (min-width: 640px) 22rem, 20rem"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   {/* Subtle Dark Overlay */}
@@ -122,15 +123,17 @@ export default function Hero() {
               </div>
 
               {/* Decorative Tech Badges on Hero Image */}
-              <motion.div 
-                className="absolute -bottom-4 -left-4 bg-white/5 backdrop-blur-md border border-white/15 px-4 py-2 rounded-2xl shadow-xl flex items-center gap-2"
-                initial={{ y: 10, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.8, duration: 0.5 }}
-              >
-                <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-white">Available for Hire</span>
-              </motion.div>
+              {personalInfo.availableForHire && (
+                <motion.div 
+                  className="absolute -bottom-4 -left-4 bg-white/5 backdrop-blur-md border border-white/15 px-4 py-2 rounded-2xl shadow-xl flex items-center gap-2"
+                  initial={{ y: 10, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.8, duration: 0.5 }}
+                >
+                  <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" />
+                  <span className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-white">Available for Hire</span>
+                </motion.div>
+              )}
             </div>
           </motion.div>
 

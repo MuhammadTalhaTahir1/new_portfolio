@@ -2,7 +2,14 @@
 
 import { motion } from "framer-motion";
 import { projects } from "@/data/portfolio";
-import { Smartphone } from "lucide-react";
+import { MessageCircle, Smartphone } from "lucide-react";
+
+const projectIcons = {
+  phone: Smartphone,
+  chat: MessageCircle,
+} as const;
+
+type ProjectIconKey = keyof typeof projectIcons;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -45,7 +52,10 @@ export default function Projects() {
           viewport={{ once: true }}
           className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto"
         >
-          {projects.map((project) => (
+          {projects.map((project) => {
+            const iconKey = ((project as { icon?: ProjectIconKey }).icon ?? "phone") as ProjectIconKey;
+            const Icon = projectIcons[iconKey];
+            return (
             <motion.div
               key={project.id}
               variants={itemVariants}
@@ -57,7 +67,7 @@ export default function Projects() {
                   <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:20px_20px]" />
                   <div className="relative flex flex-col items-center gap-2">
                     <div className="p-4 rounded-full bg-white/5 border border-white/10 group-hover:scale-110 group-hover:border-primary/30 transition-all duration-500">
-                      <Smartphone className="w-12 h-12 text-primary group-hover:text-secondary transition-colors duration-500" />
+                      <Icon className="w-12 h-12 text-primary group-hover:text-secondary transition-colors duration-500" />
                     </div>
                     <span className="text-[10px] font-bold uppercase tracking-widest text-secondary bg-secondary/10 px-3 py-1 rounded-full">
                       {project.category}
@@ -132,7 +142,8 @@ export default function Projects() {
                 </div>
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </motion.div>
       </div>
     </section>
