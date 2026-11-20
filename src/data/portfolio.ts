@@ -2,7 +2,7 @@ export const personalInfo = {
   name: "Muhammad Talha Tahir",
   role: "React Native Developer",
   subRole: "Fintech · AI · Cross-Platform Mobile",
-  bio: "I'm all about building mobile apps that solve real problems and feel great to use 💡 — clean UI on the surface, rock-solid native logic underneath. From fintech wallets to AI-powered tools, I craft cross-platform iOS and Android apps that real users actually love. 4+ years deep into React Native — always shipping, always building. Let's connect. 🚀",
+  bio: "I'm all about building mobile apps that solve real problems and feel great to use 💡 — clean UI on the surface, rock-solid native logic underneath. From fintech wallets to AI-powered tools, I craft cross-platform iOS and Android apps that real users actually love. Almost 3 years deep into React Native — always shipping, always building. Let's connect. 🚀",
   email: "talhatahir1455@gmail.com",
   github: "https://github.com/MuhammadTalhaTahir1",
   linkedin: "https://www.linkedin.com/in/muhammad-talha-tahir12",
